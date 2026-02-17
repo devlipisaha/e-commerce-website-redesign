@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAEHR España — Concept Redesign · 4 Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Neue+Montreal:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ==========================================
+   DESIGN SYSTEM — TOKENS & VARIABLES
+   Inspired by Allies of Skin: clinical luxury,
+   white space, editorial, results-led
+========================================== */
+:root {
+  /* Brand */
+  --baehr-red:        #C8102E;
+  --baehr-red-deep:   #9E0D24;
+  --baehr-red-light:  #E8213F;
+  --baehr-red-tint:   #FDF2F4;
+  --baehr-red-subtle: rgba(200,16,46,0.08);
+
+  /* Neutrals — clean, clinical */
+  --white:            #FFFFFF;
+  --warm-white:       #FAFAF8;
+  --sand:             #F5F3EF;
+  --light:            #EFEFED;
+  --border:           #E8E8E6;
+  --mid:              #B0AFA9;
+  --text-muted:       #888884;
+  --text-body:        #3D3D3A;
+  --text-dark:        #1C1C1A;
+  --near-black:       #111110;
+
+  /* Typography */
+  --ff-serif:  'Cormorant Garamond', Georgia, serif;
+  --ff-body:   'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --sp-2:  2px;  --sp-4:  4px;  --sp-6:  6px;  --sp-8:  8px;
+  --sp-12: 12px; --sp-16: 16px; --sp-20: 20px; --sp-24: 24px;
+  --sp-32: 32px; --sp-40: 40px; --sp-48: 48px; --sp-56: 56px;
+  --sp-64: 64px; --sp-80: 80px; --sp-96: 96px; --sp-120: 120px;
+
+  /* Radius */
+  --r-sm: 3px; --r: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:  0 4px 12px rgba(0,0,0,0.07);
+  --shadow-md:  0 8px 28px rgba(0,0,0,0.10);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.12);
+  --shadow-xl:  0 40px 80px rgba(0,0,0,0.16);
+
+  /* Transitions */
+  --t-fast:   0.15s ease;
+  --t-base:   0.25s ease;
+  --t-slow:   0.4s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  color: var(--text-body);
+  background: #ECEAE6;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--ff-body); cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ==========================================
+   SHARED LAYOUT UTILITIES
+========================================== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-32); }
+.container-wide { max-width: 1400px; margin: 0 auto; padding: 0 var(--sp-32); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-24); }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--sp-20); }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--sp-20); }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ==========================================
+   PAGE WRAPPERS (concept sections)
+========================================== */
+.concept-wrapper {
+  margin: var(--sp-32) auto;
+  max-width: 1440px;
+  padding: 0 var(--sp-16);
+}
+.concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+  background: var(--baehr-red);
+  color: white;
+  padding: var(--sp-8) var(--sp-20);
+  border-radius: var(--r-sm);
+  font-family: var(--ff-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.concept-tag .tnum {
+  font-size: 16px;
+  font-weight: 300;
+  opacity: 0.7;
+}
+.concept-frame {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  background: var(--white);
+}
+
+/* ==========================================
+   ANNOUNCEMENT BAR (Allies-style)
+========================================== */
+.ann-bar {
+  background: var(--near-black);
+  color: white;
+  text-align: center;
+  padding: var(--sp-8) var(--sp-32);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+.ann-bar::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0px, transparent 200px, rgba(200,16,46,0.08) 200px, rgba(200,16,46,0.08) 201px);
+}
+.ann-bar a { color: var(--baehr-red-light); font-weight: 700; margin-left: 6px; }
+.ann-bar a:hover { text-decoration: underline; }
+
+/* ==========================================
+   NAVIGATION (Allies-style: minimal, white)
+========================================== */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--sp-32);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 68px;
+  gap: var(--sp-32);
+}
+.nav-left { display: flex; align-items: center; gap: var(--sp-4); }
+.nav-left a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-body);
+  padding: var(--sp-6) var(--sp-12);
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast), background var(--t-fast);
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.nav-left a:hover { color: var(--baehr-red); }
+.nav-left a.active { color: var(--baehr-red); }
+
+/* Logo — center */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.logo-pill {
+  background: var(--baehr-red);
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: background var(--t-fast);
+}
+.logo-pill:hover { background: var(--baehr-red-deep); }
+.logo-text {
+  font-family: var(--ff-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.logo-reg { font-size: 9px; color: rgba(255,255,255,0.7); vertical-align: super; margin-left: 1px; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+}
+.nav-icon-btn {
+  width: 38px; height: 38px;
+  border: none;
+  background: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm);
+  color: var(--text-body);
+  transition: background var(--t-fast), color var(--t-fast);
+  font-size: 18px;
+  position: relative;
+}
+.nav-icon-btn:hover { background: var(--sand); color: var(--baehr-red); }
+.cart-badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 16px; height: 16px;
+  background: var(--baehr-red);
+  color: white;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid white;
+}
+.nav-search-btn {
+  display: flex; align-items: center; gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-12);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--warm-white);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: var(--ff-body);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.nav-search-btn:hover { border-color: var(--baehr-red); box-shadow: 0 0 0 3px var(--baehr-red-subtle); }
+
+/* ==========================================
+   HERO — Full-width editorial, Allies-style
+========================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--near-black);
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+/* Left content */
+.hero-content {
+  padding: var(--sp-80) var(--sp-80) var(--sp-80) var(--sp-64);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-24);
+}
+.hero-eyebrow-line { width: 28px; height: 1px; background: var(--baehr-red); }
+.hero-title {
+  font-family: var(--ff-serif);
+  font-weight: 300;
+  font-size: clamp(52px, 5.5vw, 76px);
+  line-height: 1.05;
+  color: white;
+  letter-spacing: -0.5px;
+  margin-bottom: var(--sp-24);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--baehr-red-light);
+}
+.hero-subtitle {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.75;
+  max-width: 360px;
+  margin-bottom: var(--sp-40);
+}
+.hero-actions { display: flex; gap: var(--sp-12); align-items: center; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  padding: 13px 28px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--t-base);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--baehr-red);
+  color: white;
+  border-color: var(--baehr-red);
+}
+.btn-primary:hover { background: var(--baehr-red-deep); border-color: var(--baehr-red-deep); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,16,46,0.35); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost-light {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.25);
+}
+.btn-ghost-light:hover { border-color: rgba(255,255,255,0.65); color: white; }
+
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--text-body);
+  border-color: var(--border);
+}
+.btn-ghost-dark:hover { border-color: var(--baehr-red); color: var(--baehr-red); }
+
+.btn-outline-red {
+  background: transparent;
+  color: var(--baehr-red);
+  border-color: var(--baehr-red);
+}
+.btn-outline-red:hover { background: var(--baehr-red); color: white; }
+
+.btn-dark {
+  background: var(--near-black);
+  color: white;
+  border-color: var(--near-black);
+}
+.btn-dark:hover { background: var(--text-dark); }
+
+.btn-sm { padding: 9px 18px; font-size: 12px; }
+.btn-lg { padding: 16px 36px; font-size: 14px; }
+.btn-full { width: 100%; justify-content: center; }
+.btn-icon { gap: var(--sp-6); }
+
+/* Hero visual panel */
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+}
+.hero-visual-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1e1e1c 0%, #2d2d2a 100%);
+}
+.hero-visual-accent {
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse, rgba(200,16,46,0.20) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-product-scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: var(--sp-16);
+  padding: var(--sp-48);
+}
+/* Fake product bottles */
+.product-bottle {
+  background: linear-gradient(160deg, #2a2a28 0%, #1a1a18 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-md);
+  padding: var(--sp-20) var(--sp-24);
+  display: flex; align-items: center; gap: var(--sp-16);
+  width: 100%;
+  max-width: 300px;
+  backdrop-filter: blur(20px);
+  transition: transform var(--t-slow), box-shadow var(--t-slow);
+}
+.product-bottle:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.product-bottle.offset { transform: translateX(24px); }
+.bottle-img {
+  width: 52px; height: 70px;
+  border-radius: var(--r);
+  flex-shrink: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: var(--sp-6);
+  font-size: 8px; font-weight: 700; letter-spacing: 1px;
+  color: rgba(255,255,255,0.6);
+}
+.b-red   { background: linear-gradient(160deg, #C8102E 0%, #8B0B20 100%); }
+.b-cream { background: linear-gradient(160deg, #C9A44C 0%, #8B7030 100%); }
+.b-slate { background: linear-gradient(160deg, #5A7A8A 0%, #2A4A5A 100%); }
+.b-rose  { background: linear-gradient(160deg, #C47090 0%, #8B3A58 100%); }
+.b-green { background: linear-gradient(160deg, #5A8A5A 0%, #2A5A2A 100%); }
+.bottle-info { flex: 1; }
+.bottle-cat  { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--baehr-red-light); margin-bottom: 3px; }
+.bottle-name { font-size: 13px; font-weight: 500; color: white; line-height: 1.3; margin-bottom: 6px; }
+.bottle-price{ font-size: 15px; font-weight: 700; color: white; }
+.bottle-badge{
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+  background: var(--baehr-red); color: white;
+  padding: 3px 8px; border-radius: var(--r-sm);
+  align-self: flex-start;
+}
+
+/* Trust strip below hero */
+.trust-strip {
+  background: var(--baehr-red);
+  padding: 13px var(--sp-32);
+  overflow: hidden;
+}
+.trust-strip-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--sp-32);
+}
+.trust-item {
+  display: flex; align-items: center; gap: var(--sp-8);
+  color: white; font-size: 12px; font-weight: 500;
+  white-space: nowrap; letter-spacing: 0.2px;
+}
+.trust-item svg { flex-shrink: 0; opacity: 0.85; }
+
+/* ==========================================
+   SECTIONS
+========================================== */
+.section { padding: var(--sp-80) 0; }
+.section-sm { padding: var(--sp-56) 0; }
+.section-bg-warm { background: var(--warm-white); }
+.section-bg-sand { background: var(--sand); }
+.section-bg-dark { background: var(--near-black); }
+.section-bg-white { background: var(--white); }
+
+.section-head { margin-bottom: var(--sp-48); }
+.section-head-flex { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: var(--sp-48); }
+.section-eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--baehr-red); margin-bottom: var(--sp-8);
+}
+.section-title {
+  font-family: var(--ff-serif);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text-dark);
+  letter-spacing: -0.3px;
+}
+.section-title em { font-style: italic; }
+.section-title-light { color: white; }
+.section-link {
+  font-size: 13px; font-weight: 600;
+  color: var(--baehr-red);
+  display: flex; align-items: center; gap: 5px;
+  letter-spacing: 0.2px;
+  transition: gap var(--t-fast);
+}
+.section-link:hover { gap: 10px; }
+.section-link::after { content: '→'; }
+
+/* ==========================================
+   CATEGORY CARDS (Allies-style: clean grid)
+========================================== */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-16);
+}
+.cat-card {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+.cat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.cat-card:hover .cat-img-inner { transform: scale(1.05); }
+.cat-card:hover .cat-cta-arrow { opacity: 1; transform: translateX(0); }
+.cat-img {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.cat-img-inner {
+  width: 100%; height: 100%;
+  transition: transform 0.6s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.cat-bg-foot  { background: linear-gradient(160deg, #F0EBE0 0%, #D9CEB8 100%); }
+.cat-bg-hand  { background: linear-gradient(160deg, #E0E8F0 0%, #B8C8D9 100%); }
+.cat-bg-nail  { background: linear-gradient(160deg, #F0E0E8 0%, #D9B8C8 100%); }
+.cat-bg-face  { background: linear-gradient(160deg, #E8F0E0 0%, #C8D9B8 100%); }
+.cat-bg-pro   { background: linear-gradient(160deg, #1C1C1A 0%, #2D2D2A 100%); }
+.cat-icon { font-size: 64px; opacity: 0.25; }
+.cat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(17,17,16,0.72) 0%, rgba(17,17,16,0.1) 55%, transparent 100%);
+}
+.cat-body {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: var(--sp-24);
+  z-index: 2;
+}
+.cat-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.cat-name { font-family: var(--ff-serif); font-size: 22px; font-weight: 400; color: white; line-height: 1.2; margin-bottom: 8px; }
+.cat-count { font-size: 12px; color: rgba(255,255,255,0.55); }
+.cat-cta-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  background: var(--baehr-red);
+  border-radius: 50%;
+  color: white; font-size: 14px;
+  margin-top: var(--sp-12);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--t-base), transform var(--t-base);
+}
+
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
+.products-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-20);
+}
+.products-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-20);
+}
+.prod-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: box-shadow var(--t-base), transform var(--t-base);
+  position: relative;
+}
+.prod-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.prod-card:hover .prod-img-inner { transform: scale(1.03); }
+.prod-card:hover .prod-atc { opacity: 1; transform: translateY(0); }
+
+.prod-img-wrap {
+  height: 240px;
+  background: var(--warm-white);
+  overflow: hidden;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.prod-img-inner {
+  width: 90px; height: 120px;
+  border-radius: var(--r);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 8px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.7);
+  transition: transform 0.45s ease;
+}
+.prod-badges {
+  position: absolute; top: 14px; left: 14px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.prod-badge {
+  padding: 4px 10px; border-radius: var(--r-sm);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  line-height: 1;
+}
+.badge-sale { background: var(--baehr-red); color: white; }
+.badge-new  { background: var(--near-black); color: white; }
+.badge-prof { background: var(--text-dark); color: white; }
+.prod-wish {
+  position: absolute; top: 12px; right: 12px;
+  width: 34px; height: 34px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  box-shadow: var(--shadow-xs);
+}
+.prod-wish:hover { background: var(--baehr-red-tint); border-color: var(--baehr-red); transform: scale(1.1); }
+
+.prod-atc {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0 14px 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--t-base), transform var(--t-base);
+}
+.atc-btn {
+  width: 100%; padding: 10px 16px;
+  background: var(--near-black); color: white;
+  border: none; border-radius: var(--r-sm);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+.atc-btn:hover { background: var(--baehr-red); }
+
+.prod-body { padding: var(--sp-16); }
+.prod-cat {
+  font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--baehr-red);
+  margin-bottom: 5px;
+}
+.prod-name {
+  font-family: var(--ff-serif);
+  font-size: 17px; font-weight: 400; line-height: 1.3;
+  color: var(--text-dark); margin-bottom: 6px;
+}
+.prod-desc {
+  font-size: 12px; color: var(--text-muted);
+  line-height: 1.55; margin-bottom: 12px;
+}
+.prod-footer { display: flex; align-items: center; justify-content: space-between; }
+.prod-price  { font-size: 17px; font-weight: 700; color: var(--text-dark); }
+.prod-price-old { font-size: 12px; color: var(--mid); text-decoration: line-through; font-weight: 400; margin-left: 5px; }
+.prod-rating { display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--text-muted); }
+.stars { color: #D4A84C; letter-spacing: -1px; }
+
+/* ==========================================
+   BENEFITS / FEATURE STRIP (Allies-style: clinical claims)
+========================================== */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.benefit-item {
+  background: var(--white);
+  padding: var(--sp-40) var(--sp-32);
+  text-align: center;
+  transition: background var(--t-fast);
+}
+.benefit-item:hover { background: var(--warm-white); }
+.benefit-icon { font-size: 32px; margin-bottom: var(--sp-16); }
+.benefit-stat {
+  font-family: var(--ff-serif);
+  font-size: 42px; font-weight: 300;
+  color: var(--baehr-red); letter-spacing: -1px;
+  line-height: 1; margin-bottom: 8px;
+}
+.benefit-stat em { font-style: italic; font-size: 28px; }
+.benefit-label { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.benefit-sub { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+/* ==========================================
+   PROMO BANNER
+========================================== */
+.promo-banner {
+  background: var(--near-black);
+  padding: var(--sp-64) 0;
+  position: relative;
+  overflow: hidden;
+}
+.promo-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(200,16,46,0.18) 0%, transparent 65%);
+}
+.promo-banner-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-32);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--sp-64); align-items: center;
+  position: relative; z-index: 2;
+}
+.promo-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--baehr-red-light);
+  margin-bottom: var(--sp-16);
+}
+.promo-title {
+  font-family: var(--ff-serif);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 300; color: white; line-height: 1.1;
+  letter-spacing: -0.5px; margin-bottom: var(--sp-20);
+}
+.promo-title em { font-style: italic; color: var(--baehr-red-light); }
+.promo-body { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: var(--sp-32); }
+.promo-products {
+  display: flex; gap: var(--sp-16); justify-content: flex-end; align-items: flex-end;
+}
+.promo-prod {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-md);
+  padding: var(--sp-20);
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--sp-12); text-align: center;
+  min-width: 130px;
+  backdrop-filter: blur(10px);
+  transition: transform var(--t-base), background var(--t-base);
+}
+.promo-prod:hover { transform: translateY(-6px); background: rgba(255,255,255,0.08); }
+.pp-img {
+  width: 56px; height: 76px;
+  border-radius: var(--r);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 7px;
+  font-size: 8px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.6);
+}
+.pp-name { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.8); line-height: 1.3; }
+.pp-price { font-size: 14px; font-weight: 700; color: var(--baehr-red-light); }
+
+/* ==========================================
+   NEWSLETTER SECTION
+========================================== */
+.newsletter-section {
+  background: var(--sand);
+  padding: var(--sp-56) 0;
+  text-align: center;
+}
+.newsletter-inner { max-width: 520px; margin: 0 auto; padding: 0 var(--sp-32); }
+.newsletter-title { font-family: var(--ff-serif); font-size: 32px; font-weight: 300; color: var(--text-dark); margin-bottom: var(--sp-12); }
+.newsletter-sub { font-size: 14px; color: var(--text-muted); margin-bottom: var(--sp-28); }
+.newsletter-form { display: flex; gap: var(--sp-8); }
+.newsletter-input {
+  flex: 1; padding: 13px 16px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--ff-body); font-size: 14px;
+  background: var(--white); color: var(--text-dark);
+  outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.newsletter-input:focus { border-color: var(--baehr-red); box-shadow: 0 0 0 3px var(--baehr-red-subtle); }
+.newsletter-input::placeholder { color: var(--mid); }
+
+/* ==========================================
+   FOOTER
+========================================== */
+.site-footer { background: var(--near-black); color: rgba(255,255,255,0.65); }
+.footer-main {
+  max-width: 1400px; margin: 0 auto;
+  padding: var(--sp-64) var(--sp-32) var(--sp-48);
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--sp-48);
+}
+.footer-brand-col {}
+.footer-brand-logo {
+  display: inline-block;
+  background: var(--baehr-red);
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--r-sm);
+  margin-bottom: var(--sp-20);
+}
+.footer-brand-logo span { font-family: var(--ff-body); font-weight: 700; font-size: 16px; color: white; letter-spacing: 3px; }
+.footer-tagline { font-size: 13px; line-height: 1.7; max-width: 230px; margin-bottom: var(--sp-24); }
+.footer-col-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: var(--sp-16); }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: var(--sp-8); }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.6); transition: color var(--t-fast); }
+.footer-links a:hover { color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: var(--sp-20) var(--sp-32);
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: rgba(255,255,255,0.3);
+}
+.footer-bottom-links { display: flex; gap: var(--sp-20); }
+.footer-bottom-links a { color: rgba(255,255,255,0.3); transition: color var(--t-fast); }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+/* ==========================================
+   === TEMPLATE 2: PRODUCT LISTING PAGE ===
+========================================== */
+.page-hero {
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  padding: var(--sp-48) 0 var(--sp-40);
+}
+.page-breadcrumb {
+  font-size: 12px; color: var(--text-muted);
+  display: flex; align-items: center; gap: var(--sp-6);
+  margin-bottom: var(--sp-20);
+}
+.page-breadcrumb a { color: var(--text-muted); transition: color var(--t-fast); }
+.page-breadcrumb a:hover { color: var(--baehr-red); }
+.breadcrumb-sep { color: var(--border); }
+.page-hero-title {
+  font-family: var(--ff-serif);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 300; color: var(--text-dark);
+  letter-spacing: -0.5px; margin-bottom: var(--sp-12);
+}
+.page-hero-title em { font-style: italic; color: var(--baehr-red); }
+.page-hero-desc { font-size: 14px; color: var(--text-muted); max-width: 460px; line-height: 1.7; }
+.page-hero-meta { display: flex; align-items: center; gap: var(--sp-20); margin-top: var(--sp-20); }
+.page-count-badge {
+  display: inline-flex; align-items: center; gap: var(--sp-6);
+  background: var(--baehr-red-subtle); color: var(--baehr-red);
+  padding: 6px 14px; border-radius: var(--r-full);
+  font-size: 12px; font-weight: 600;
+}
+
+/* Category pills (shop by benefit) */
+.benefit-pills {
+  display: flex; gap: var(--sp-8); flex-wrap: wrap; padding: var(--sp-20) 0;
+  border-bottom: 1px solid var(--border);
+}
+.pill {
+  padding: var(--sp-8) var(--sp-16);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 12px; font-weight: 500; color: var(--text-body);
+  cursor: pointer; background: var(--white);
+  transition: all var(--t-fast);
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--baehr-red); color: var(--baehr-red); background: var(--baehr-red-tint); }
+.pill.active { background: var(--baehr-red); color: white; border-color: var(--baehr-red); }
+
+/* Listing layout */
+.listing-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  min-height: 700px;
+}
+.listing-sidebar {
+  border-right: 1px solid var(--border);
+  padding: var(--sp-32) var(--sp-24);
+}
+.filter-group { margin-bottom: var(--sp-32); }
+.filter-group-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: var(--sp-12); padding-bottom: var(--sp-12);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.filter-option {
+  display: flex; align-items: center; gap: var(--sp-8);
+  padding: var(--sp-6) 0; cursor: pointer;
+  font-size: 13px; color: var(--text-body);
+  transition: color var(--t-fast);
+}
+.filter-option:hover { color: var(--baehr-red); }
+.filter-option input[type=checkbox] { accent-color: var(--baehr-red); }
+.filter-count { margin-left: auto; font-size: 11px; color: var(--mid); }
+
+.price-slider-wrap { padding: var(--sp-8) 0; }
+.price-display { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: var(--sp-12); }
+.price-range-input { width: 100%; accent-color: var(--baehr-red); cursor: pointer; }
+.clear-filters {
+  width: 100%; padding: 10px; margin-top: var(--sp-24);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: white; color: var(--text-body);
+  font-size: 12px; font-weight: 600; font-family: var(--ff-body);
+  cursor: pointer; transition: all var(--t-fast);
+}
+.clear-filters:hover { border-color: var(--baehr-red); color: var(--baehr-red); }
+
+.listing-content { padding: var(--sp-32); }
+.listing-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--sp-28); padding-bottom: var(--sp-20);
+  border-bottom: 1px solid var(--border);
+}
+.listing-result-count { font-size: 13px; color: var(--text-muted); }
+.listing-result-count strong { color: var(--text-dark); font-weight: 600; }
+.listing-controls { display: flex; align-items: center; gap: var(--sp-12); }
+.sort-select {
+  padding: 9px 14px; border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-family: var(--ff-body);
+  font-size: 13px; color: var(--text-body); background: var(--white);
+  cursor: pointer; outline: none;
+  transition: border-color var(--t-fast);
+}
+.sort-select:focus { border-color: var(--baehr-red); }
+.view-btns { display: flex; gap: 4px; }
+.view-btn {
+  width: 34px; height: 34px;
+  border: 1px solid var(--border); background: var(--white);
+  border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; color: var(--text-muted);
+  transition: all var(--t-fast);
+}
+.view-btn.active { background: var(--baehr-red); border-color: var(--baehr-red); color: white; }
+
+/* ==========================================
+   === TEMPLATE 3: CART / BASKET ===
+========================================== */
+.checkout-progress {
+  display: flex; align-items: center; gap: var(--sp-6);
+  padding: var(--sp-20) var(--sp-32);
+  border-bottom: 1px solid var(--border);
+  max-width: 500px; margin: 0 auto;
+  justify-content: center;
+}
+.cp-step {
+  display: flex; align-items: center; gap: var(--sp-6);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+  color: var(--mid);
+}
+.cp-step.active { color: var(--baehr-red); }
+.cp-step.done { color: var(--text-muted); }
+.cp-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--light); color: var(--mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; flex-shrink: 0;
+}
+.cp-step.active .cp-dot { background: var(--baehr-red); color: white; }
+.cp-step.done .cp-dot { background: var(--light); color: var(--text-muted); }
+.cp-line { flex: 1; height: 1px; background: var(--border); min-width: 24px; max-width: 48px; }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  min-height: 600px;
+  align-items: start;
+}
+.cart-main-col {
+  padding: var(--sp-40) var(--sp-48);
+  border-right: 1px solid var(--border);
+}
+.cart-title-row {
+  display: flex; align-items: center; gap: var(--sp-16);
+  margin-bottom: var(--sp-32); padding-bottom: var(--sp-24);
+  border-bottom: 1px solid var(--border);
+}
+.cart-page-title {
+  font-family: var(--ff-serif);
+  font-size: 34px; font-weight: 300; color: var(--text-dark);
+}
+.cart-item-tag {
+  background: var(--sand); color: var(--text-muted);
+  padding: 4px 12px; border-radius: var(--r-full);
+  font-size: 12px; font-weight: 500;
+}
+.cart-row {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: var(--sp-20);
+  padding: var(--sp-24) 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.cart-img-box {
+  width: 92px; height: 112px;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.cart-img {
+  width: 56px; height: 78px;
+  border-radius: var(--r);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 7px;
+  font-size: 8px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.7);
+}
+.cart-item-cat { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--baehr-red); margin-bottom: 5px; }
+.cart-item-name { font-family: var(--ff-serif); font-size: 18px; font-weight: 400; color: var(--text-dark); margin-bottom: 4px; line-height: 1.25; }
+.cart-item-sku { font-size: 11px; color: var(--mid); margin-bottom: var(--sp-16); }
+.cart-item-controls { display: flex; align-items: center; gap: var(--sp-16); }
+.qty-ctrl {
+  display: flex; align-items: center;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.qty-btn {
+  width: 34px; height: 34px;
+  border: none; background: var(--warm-white);
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-body);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.qty-btn:hover { background: var(--light); color: var(--baehr-red); }
+.qty-val {
+  min-width: 40px; text-align: center;
+  font-size: 14px; font-weight: 600;
+  padding: 8px 4px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.cart-item-link {
+  font-size: 12px; color: var(--mid);
+  cursor: pointer; display: flex; align-items: center; gap: 4px;
+  transition: color var(--t-fast);
+  background: none; border: none; font-family: var(--ff-body);
+}
+.cart-item-link:hover { color: var(--baehr-red); }
+.cart-item-price-col { text-align: right; }
+.cart-item-price { font-size: 19px; font-weight: 700; color: var(--text-dark); }
+.cart-item-unit { font-size: 11px; color: var(--mid); margin-top: 2px; }
+.cart-item-savings { font-size: 11px; color: #2E7D32; font-weight: 600; margin-top: 3px; }
+
+/* Free shipping bar */
+.shipping-bar-wrap { background: var(--warm-white); border-radius: var(--r-md); padding: var(--sp-16) var(--sp-20); margin-bottom: var(--sp-24); border: 1px solid var(--border); }
+.shipping-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: var(--sp-8); }
+.shipping-bar-text { color: var(--text-body); font-weight: 500; }
+.shipping-bar-amount { color: var(--baehr-red); font-weight: 700; }
+.shipping-bar-progress { height: 4px; background: var(--light); border-radius: var(--r-full); overflow: hidden; }
+.shipping-bar-fill { height: 100%; background: var(--baehr-red); border-radius: var(--r-full); transition: width 0.4s ease; }
+
+/* You may also like */
+.upsell-strip { margin-top: var(--sp-32); }
+.upsell-title { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-dark); margin-bottom: var(--sp-16); }
+.upsell-row { display: flex; gap: var(--sp-12); overflow: hidden; }
+.upsell-card {
+  flex: 1; min-width: 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: var(--sp-16); display: flex; align-items: center; gap: var(--sp-12);
+  cursor: pointer; transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.upsell-card:hover { border-color: var(--baehr-red); box-shadow: var(--shadow-xs); }
+.upsell-img { width: 44px; height: 58px; border-radius: var(--r-sm); flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font-size: 7px; font-weight: 700; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+.upsell-info { flex: 1; min-width: 0; }
+.upsell-name { font-size: 12px; font-weight: 600; color: var(--text-dark); line-height: 1.3; margin-bottom: 3px; }
+.upsell-price { font-size: 13px; font-weight: 700; color: var(--baehr-red); }
+.upsell-add { font-size: 11px; font-weight: 700; color: var(--baehr-red); border: 1.5px solid var(--baehr-red); padding: 5px 10px; border-radius: var(--r-sm); white-space: nowrap; background: none; font-family: var(--ff-body); cursor: pointer; transition: all var(--t-fast); flex-shrink: 0; }
+.upsell-add:hover { background: var(--baehr-red); color: white; }
+
+/* Order summary panel */
+.cart-summary-col {
+  background: var(--warm-white);
+  padding: var(--sp-40) var(--sp-32);
+  position: sticky; top: 68px;
+}
+.summary-title { font-family: var(--ff-serif); font-size: 26px; font-weight: 300; color: var(--text-dark); margin-bottom: var(--sp-28); }
+.summary-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.summary-row:last-of-type { border-bottom: none; }
+.summary-label { color: var(--text-muted); }
+.summary-val { font-weight: 600; color: var(--text-dark); }
+.summary-val.green { color: #2E7D32; }
+.summary-val.free { color: #2E7D32; }
+.summary-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--sp-20) 0;
+  border-top: 2px solid var(--text-dark);
+  margin-top: var(--sp-8);
+}
+.summary-total-label { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.summary-total-price { font-size: 24px; font-weight: 700; color: var(--text-dark); }
+.summary-vat { font-size: 11px; color: var(--mid); margin-bottom: var(--sp-20); text-align: right; }
+.promo-form { display: flex; gap: var(--sp-8); margin: var(--sp-20) 0; }
+.promo-inp {
+  flex: 1; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--ff-body); font-size: 13px; background: var(--white);
+  outline: none; transition: border-color var(--t-fast);
+}
+.promo-inp:focus { border-color: var(--baehr-red); }
+.promo-btn {
+  padding: 11px 16px; background: var(--near-black); color: white;
+  border: none; border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 600; font-family: var(--ff-body);
+  cursor: pointer; white-space: nowrap;
+  transition: background var(--t-fast);
+}
+.promo-btn:hover { background: var(--baehr-red); }
+.checkout-cta {
+  width: 100%; padding: 16px;
+  background: var(--baehr-red); color: white;
+  border: none; border-radius: var(--r-sm);
+  font-size: 15px; font-weight: 700; font-family: var(--ff-body);
+  letter-spacing: 0.3px; cursor: pointer;
+  transition: background var(--t-fast), box-shadow var(--t-base);
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  margin-bottom: var(--sp-12);
+}
+.checkout-cta:hover { background: var(--baehr-red-deep); box-shadow: 0 6px 20px rgba(200,16,46,0.35); }
+.continue-shopping {
+  width: 100%; padding: 13px;
+  background: var(--white); color: var(--text-body);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 500; font-family: var(--ff-body);
+  cursor: pointer; text-align: center;
+  transition: border-color var(--t-fast), color var(--t-fast);
+  display: block;
+}
+.continue-shopping:hover { border-color: var(--baehr-red); color: var(--baehr-red); }
+.secure-info {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--sp-16); margin-top: var(--sp-16);
+  font-size: 11px; color: var(--mid);
+}
+.secure-item { display: flex; align-items: center; gap: 4px; }
+.guarantee-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: var(--sp-16);
+  margin-top: var(--sp-20);
+  display: flex; gap: var(--sp-12); align-items: flex-start;
+}
+.guarantee-icon { font-size: 20px; flex-shrink: 0; }
+.guarantee-text { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+.guarantee-text strong { color: var(--text-dark); font-weight: 600; }
+
+/* ==========================================
+   === TEMPLATE 4: ORDER CONFIRMATION ===
+========================================== */
+.confirm-wrapper {
+  background: var(--warm-white);
+  padding: var(--sp-64) var(--sp-32);
+}
+.confirm-center { max-width: 680px; margin: 0 auto; }
+.confirm-top {
+  text-align: center; margin-bottom: var(--sp-48);
+}
+.confirm-check-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--baehr-red);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto var(--sp-28);
+  box-shadow: 0 0 0 12px var(--baehr-red-subtle);
+}
+.confirm-check-ring svg { width: 34px; height: 34px; color: white; }
+.confirm-heading {
+  font-family: var(--ff-serif);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 300; color: var(--text-dark);
+  line-height: 1.05; letter-spacing: -0.5px;
+  margin-bottom: var(--sp-16);
+}
+.confirm-heading em { font-style: italic; color: var(--baehr-red); }
+.confirm-sub { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: var(--sp-20); }
+.confirm-order-ref {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  background: var(--white); border: 1px solid var(--border);
+  padding: var(--sp-12) var(--sp-20); border-radius: var(--r-full);
+  font-size: 14px; color: var(--text-muted);
+}
+.confirm-order-ref strong { color: var(--baehr-red); font-size: 16px; font-weight: 700; }
+.confirm-email-note { font-size: 13px; color: var(--mid); margin-top: var(--sp-12); }
+
+/* Tracker */
+.order-tracker {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--sp-32);
+  margin-bottom: var(--sp-24);
+}
+.tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-28); }
+.tracker-title { font-family: var(--ff-serif); font-size: 22px; font-weight: 400; color: var(--text-dark); }
+.tracker-eta { font-size: 13px; color: var(--text-muted); }
+.tracker-eta strong { color: var(--text-dark); font-weight: 600; }
+.tracker-steps { display: flex; align-items: flex-start; position: relative; }
+.tracker-line-bg {
+  position: absolute;
+  top: 19px; left: 20px; right: 20px; height: 2px;
+  background: var(--light); z-index: 0;
+}
+.tracker-line-progress {
+  position: absolute;
+  top: 19px; left: 20px; width: 20%; height: 2px;
+  background: linear-gradient(to right, var(--baehr-red), var(--baehr-red-light));
+  z-index: 1; border-radius: var(--r-full);
+}
+.tracker-step {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: var(--sp-8); z-index: 2; text-align: center;
+}
+.step-node {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; border: 2px solid var(--light);
+  background: var(--white); flex-shrink: 0;
+  transition: all var(--t-base);
+}
+.step-node.done { background: var(--baehr-red); border-color: var(--baehr-red); color: white; font-size: 14px; }
+.step-node.current { border-color: var(--baehr-red); color: var(--baehr-red); background: var(--baehr-red-tint); }
+.step-label { font-size: 11px; font-weight: 600; color: var(--mid); max-width: 70px; line-height: 1.35; }
+.step-label.done, .step-label.current { color: var(--baehr-red); }
+
+/* Confirm detail cards */
+.confirm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-16); margin-bottom: var(--sp-24); }
+.confirm-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--sp-24);
+}
+.confirm-card-title {
+  display: flex; align-items: center; gap: var(--sp-8);
+  font-family: var(--ff-serif); font-size: 19px; font-weight: 400;
+  color: var(--text-dark); margin-bottom: var(--sp-20);
+}
+.cc-icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--sand); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.confirm-detail-row {
+  display: flex; justify-content: space-between;
+  padding: var(--sp-8) 0; border-bottom: 1px solid var(--sand);
+  font-size: 13px;
+}
+.confirm-detail-row:last-child { border-bottom: none; }
+.cd-label { color: var(--text-muted); }
+.cd-val { font-weight: 600; color: var(--text-dark); text-align: right; }
+
+/* Ordered items */
+.ordered-items-block {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--sp-24);
+  margin-bottom: var(--sp-24);
+}
+.oib-title { font-family: var(--ff-serif); font-size: 22px; font-weight: 400; color: var(--text-dark); margin-bottom: var(--sp-20); }
+.ordered-item {
+  display: flex; align-items: center; gap: var(--sp-16);
+  padding: var(--sp-16) 0; border-bottom: 1px solid var(--sand);
+}
+.ordered-item:last-child { border-bottom: none; }
+.oi-img-box {
+  width: 64px; height: 80px; border-radius: var(--r-md);
+  background: var(--warm-white); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.oi-img {
+  width: 42px; height: 58px; border-radius: var(--r-sm);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 5px; font-size: 7px; font-weight: 700;
+  color: rgba(255,255,255,0.7); letter-spacing: 1px;
+}
+.oi-info { flex: 1; }
+.oi-cat { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--baehr-red); margin-bottom: 3px; }
+.oi-name { font-family: var(--ff-serif); font-size: 16px; font-weight: 400; color: var(--text-dark); line-height: 1.3; margin-bottom: 3px; }
+.oi-meta { font-size: 12px; color: var(--mid); }
+.oi-price { font-size: 16px; font-weight: 700; color: var(--text-dark); text-align: right; flex-shrink: 0; }
+
+/* Total block */
+.confirm-total-block {
+  background: var(--near-black); border-radius: var(--r-lg);
+  padding: var(--sp-24) var(--sp-32);
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--sp-32);
+}
+.ctb-left {}
+.ctb-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+.ctb-saved { font-size: 12px; color: #66BB6A; }
+.ctb-amount { font-family: var(--ff-serif); font-size: 42px; font-weight: 300; color: white; }
+
+/* Confirm actions */
+.confirm-actions { display: flex; gap: var(--sp-12); flex-wrap: wrap; margin-bottom: var(--sp-40); }
+
+/* Newsletter block in confirm */
+.confirm-newsletter {
+  background: var(--baehr-red);
+  border-radius: var(--r-lg); padding: var(--sp-32);
+  display: flex; align-items: center; gap: var(--sp-32);
+}
+.cn-text { flex: 1; }
+.cn-title { font-family: var(--ff-serif); font-size: 24px; font-weight: 300; color: white; margin-bottom: 6px; }
+.cn-sub { font-size: 13px; color: rgba(255,255,255,0.7); }
+.cn-form { display: flex; gap: var(--sp-8); flex-shrink: 0; }
+.cn-input {
+  padding: 11px 16px; border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: var(--r-sm); background: rgba(255,255,255,0.1);
+  color: white; font-family: var(--ff-body); font-size: 13px;
+  outline: none; width: 220px;
+  transition: border-color var(--t-fast);
+}
+.cn-input::placeholder { color: rgba(255,255,255,0.5); }
+.cn-input:focus { border-color: rgba(255,255,255,0.7); }
+.cn-btn {
+  padding: 11px 20px; background: white; color: var(--baehr-red);
+  border: none; border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 700; font-family: var(--ff-body);
+  cursor: pointer; white-space: nowrap;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.cn-btn:hover { background: var(--near-black); color: white; }
+
+/* Divider between sections */
+.section-divider {
+  height: 1px; background: var(--border);
+  margin: 0 var(--sp-32);
+}
+
+/* SVG Icons inline */
+.icon { display: inline-flex; }
+
+/* Hover states for debugging */
+:focus-visible {
+  outline: 2px solid var(--baehr-red);
+  outline-offset: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     TEMPLATE 01: HOMEPAGE / MAIN PAGE
+================================================================ -->
+<div class="concept-wrapper">
+  <div class="concept-tag"><span class="tnum">01</span> Homepage · Main Page</div>
+  <div class="concept-frame">
+
+    <!-- Announcement Bar -->
+    <div class="ann-bar">
+      <span>🎁 Envío gratuito en pedidos +50€ · Recibe 2 regalos exclusivos en pedidos +100€.</span>
+      <a href="#">COMPRAR AHORA</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <!-- Left links -->
+        <div class="nav-left">
+          <a href="#">Tienda</a>
+          <a href="#">Cosméticos</a>
+          <a href="#">Instrumentos</a>
+          <a href="#">Profesionales</a>
+          <a href="#">Novedades</a>
+        </div>
+        <!-- Logo center -->
+        <a href="#" class="nav-logo">
+          <div class="logo-pill">
+            <span class="logo-text">BAEHR</span>
+            <span class="logo-reg">®</span>
+          </div>
+        </a>
+        <!-- Right actions -->
+        <div class="nav-right">
+          <button class="nav-search-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Buscar…
+          </button>
+          <button class="nav-icon-btn" title="Mi cuenta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button class="nav-icon-btn" title="Lista de deseos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="nav-icon-btn" title="Cesta" style="position:relative;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-badge">3</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-line"></span>Cosmética Profesional desde 1989</div>
+        <h1 class="hero-title">
+          Ciencia que<br>
+          <em>transforma</em><br>
+          tu piel
+        </h1>
+        <p class="hero-subtitle">Formulaciones de grado profesional desarrolladas durante más de 30 años. Avaladas por podólogos, dermatólogos y especialistas en toda España.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary btn-lg">Explorar colección</a>
+          <a href="#" class="btn btn-ghost-light btn-lg">Conócenos</a>
+        </div>
+      </div>
+      <!-- Visual panel -->
+      <div class="hero-visual">
+        <div class="hero-visual-bg"></div>
+        <div class="hero-visual-accent"></div>
+        <div class="hero-product-scene">
+          <div class="product-bottle">
+            <div class="bottle-img b-red">BAEHR</div>
+            <div class="bottle-info">
+              <div class="bottle-cat">Cuidado de Pies</div>
+              <div class="bottle-name">Crema Urea 25%<br>Intensiva</div>
+              <div class="bottle-price">18,90 €</div>
+            </div>
+            <div class="bottle-badge">NUEVO</div>
+          </div>
+          <div class="product-bottle offset">
+            <div class="bottle-img b-cream">BAEHR</div>
+            <div class="bottle-info">
+              <div class="bottle-cat">Cuidado Facial</div>
+              <div class="bottle-name">Sérum Hyaluron+<br>Anti-Age</div>
+              <div class="bottle-price">24,50 €</div>
+            </div>
+            <div class="bottle-badge" style="background:rgba(255,255,255,0.1);">BESTSELLER</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <div class="trust-strip">
+      <div class="trust-strip-inner">
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Envío gratis +50€
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Testado dermatológicamente
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          +30 años de experiencia
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Soporte especializado
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+          Devoluciones fáciles
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="section section-bg-white">
+      <div class="container-wide">
+        <div class="section-head-flex">
+          <div>
+            <div class="section-eyebrow">Categorías</div>
+            <h2 class="section-title">Compra por <em>especialidad</em></h2>
+          </div>
+          <a href="#" class="section-link">Ver todo</a>
+        </div>
+        <div class="category-grid">
+          <div class="cat-card">
+            <div class="cat-img"><div class="cat-img-inner cat-bg-foot"><div class="cat-icon">🦶</div></div></div>
+            <div class="cat-overlay"></div>
+            <div class="cat-body">
+              <div class="cat-label">Tratamiento</div>
+              <div class="cat-name">Cuidado de Pies</div>
+              <div class="cat-count">48 productos</div>
+              <div class="cat-cta-arrow">→</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-img"><div class="cat-img-inner cat-bg-hand"><div class="cat-icon">🤲</div></div></div>
+            <div class="cat-overlay"></div>
+            <div class="cat-body">
+              <div class="cat-label">Tratamiento</div>
+              <div class="cat-name">Cuidado de Manos</div>
+              <div class="cat-count">22 productos</div>
+              <div class="cat-cta-arrow">→</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-img"><div class="cat-img-inner cat-bg-nail"><div class="cat-icon">💅</div></div></div>
+            <div class="cat-overlay"></div>
+            <div class="cat-body">
+              <div class="cat-label">Tratamiento</div>
+              <div class="cat-name">Nails & Uñas</div>
+              <div class="cat-count">35 productos</div>
+              <div class="cat-cta-arrow">→</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-img"><div class="cat-img-inner cat-bg-face"><div class="cat-icon">✨</div></div></div>
+            <div class="cat-overlay"></div>
+            <div class="cat-body">
+              <div class="cat-label">Tratamiento</div>
+              <div class="cat-name">Cosméticos Cara</div>
+              <div class="cat-count">17 productos</div>
+              <div class="cat-cta-arrow">→</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS / CLINICAL CLAIMS -->
+    <section class="section-sm section-bg-sand">
+      <div class="container-wide">
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-stat">25<em>%</em></div>
+            <div class="benefit-label">Urea de grado médico</div>
+            <div class="benefit-sub">Formulaciones con concentraciones clínicas que realmente funcionan — avaladas por expertos.</div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-stat">30<em>+</em></div>
+            <div class="benefit-label">Años de experiencia</div>
+            <div class="benefit-sub">Desarrollando productos profesionales de referencia para podólogos y centros de estética en Europa.</div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-stat">5<em>★</em></div>
+            <div class="benefit-label">Valoración media</div>
+            <div class="benefit-sub">Miles de clientes satisfechos avalan la eficacia real de los productos BAEHR en su rutina diaria.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section class="section section-bg-white">
+      <div class="container-wide">
+        <div class="section-head-flex">
+          <div>
+            <div class="section-eyebrow">Más Vendidos</div>
+            <h2 class="section-title">Los favoritos<br>de <em>nuestros clientes</em></h2>
+          </div>
+          <a href="#" class="section-link">Ver todos</a>
+        </div>
+        <div class="products-row">
+
+          <div class="prod-card">
+            <div class="prod-img-wrap">
+              <div class="prod-badges"><span class="prod-badge badge-sale">−20%</span></div>
+              <div class="prod-img-inner b-red">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Cuidado de Pies</div>
+              <div class="prod-name">Crema Urea 25% Intensiva para Pies</div>
+              <div class="prod-desc">Hidratación profunda para piel seca, con tendencia a agrietarse e hiperqueratosis.</div>
+              <div class="prod-footer">
+                <div class="prod-price">15,90 € <span class="prod-price-old">19,90 €</span></div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (142)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap">
+              <div class="prod-badges"><span class="prod-badge badge-new">Nuevo</span></div>
+              <div class="prod-img-inner b-cream">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Cuidado Facial</div>
+              <div class="prod-name">Sérum Hyaluron+ Anti-Age</div>
+              <div class="prod-desc">Ácido hialurónico de alto rendimiento para una piel más plump y juvenil.</div>
+              <div class="prod-footer">
+                <div class="prod-price">24,50 €</div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (87)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap">
+              <div class="prod-img-inner b-slate">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Cuidado de Manos</div>
+              <div class="prod-name">Spa Hand Treatment Oasis</div>
+              <div class="prod-desc">Nutrición de lujo con extractos botánicos del desierto para manos muy resecas.</div>
+              <div class="prod-footer">
+                <div class="prod-price">12,90 €</div>
+                <div class="prod-rating"><span class="stars">★★★★☆</span> (64)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap">
+              <div class="prod-badges"><span class="prod-badge badge-sale">−25%</span></div>
+              <div class="prod-img-inner b-rose">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Nails</div>
+              <div class="prod-name">Aceite Nutritivo Uñas & Cutículas</div>
+              <div class="prod-desc">Aceite fortalecedor enriquecido con vitamina E y aceite de jojoba.</div>
+              <div class="prod-footer">
+                <div class="prod-price">9,90 € <span class="prod-price-old">12,50 €</span></div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (213)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <div class="promo-banner">
+      <div class="promo-banner-inner">
+        <div>
+          <div class="promo-eyebrow">Línea Profesional Exclusiva</div>
+          <h2 class="promo-title">Resultados<br><em>profesionales</em><br>en casa</h2>
+          <p class="promo-body">Las mismas fórmulas de grado clínico utilizadas por podólogos y especialistas en belleza — ahora disponibles para tu rutina diaria. Ciencia comprobada, dermatológicamente avalada.</p>
+          <a href="#" class="btn btn-primary btn-lg">Explorar línea Pro</a>
+        </div>
+        <div class="promo-products">
+          <div class="promo-prod">
+            <div class="pp-img b-red">BAEHR</div>
+            <div class="pp-name">Crema Pie Diabético</div>
+            <div class="pp-price">17,50 €</div>
+          </div>
+          <div class="promo-prod" style="transform:translateY(-16px);">
+            <div class="pp-img b-cream">BAEHR</div>
+            <div class="pp-name">Sérum Microplata</div>
+            <div class="pp-price">29,90 €</div>
+          </div>
+          <div class="promo-prod">
+            <div class="pp-img b-green">BAEHR</div>
+            <div class="pp-name">Gel Fresh Feet</div>
+            <div class="pp-price">14,90 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter-section">
+      <div class="newsletter-inner">
+        <div class="section-eyebrow" style="text-align:center;">Newsletter</div>
+        <h3 class="newsletter-title">Mantente al día<br>de las novedades</h3>
+        <p class="newsletter-sub">Recibe primero las ofertas especiales, lanzamientos de productos y consejos de expertos. Sin spam, siempre con valor.</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="tu@email.com">
+          <button class="btn btn-primary">Suscribirme</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <div class="footer-brand-logo"><span>BAEHR<sup style="font-size:8px;">®</sup></span></div>
+          <p class="footer-tagline">Cosmética profesional de máxima calidad. Más de 30 años sirviendo a podólogos, centros de estética y clientes exigentes en España y Europa.</p>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <a href="#" style="width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">f</a>
+            <a href="#" style="width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,0.5);transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">in</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Tienda</div>
+          <ul class="footer-links">
+            <li><a href="#">Cosméticos para Pies</a></li>
+            <li><a href="#">Cuidado de Manos</a></li>
+            <li><a href="#">Nails & Uñas</a></li>
+            <li><a href="#">Cosméticos de Cara</a></li>
+            <li><a href="#">Serie Wellness</a></li>
+            <li><a href="#">Instrumentos BAEHR</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Empresa</div>
+          <ul class="footer-links">
+            <li><a href="#">Sobre la Marca</a></li>
+            <li><a href="#">Cuentas Profesionales</a></li>
+            <li><a href="#">Representantes</a></li>
+            <li><a href="#">Noticias</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Ayuda</div>
+          <ul class="footer-links">
+            <li><a href="#">Envíos y Devoluciones</a></li>
+            <li><a href="#">Política de Privacidad</a></li>
+            <li><a href="#">Aviso Legal</a></li>
+            <li><a href="#">Política de Cookies</a></li>
+            <li><a href="#">Condiciones Generales</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Compañía Baehr España. Todos los derechos reservados.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Cookies</a>
+          <a href="#">ES · EUR €</a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /concept-frame -->
+</div><!-- /concept-wrapper -->
+
+
+
+<!-- ================================================================
+     TEMPLATE 02: GENERAL CONTENT / PRODUCT LISTING
+================================================================ -->
+<div class="concept-wrapper">
+  <div class="concept-tag"><span class="tnum">02</span> Página de Categoría / Listado de Productos</div>
+  <div class="concept-frame">
+
+    <!-- Ann bar -->
+    <div class="ann-bar"><span>Ahorra 25% en 3 o más productos · Usa el código <strong>RUTINA25</strong></span><a href="#">APLICAR</a></div>
+
+    <!-- Nav -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="#">Tienda</a>
+          <a href="#" class="active">Cosméticos para Pies</a>
+          <a href="#">Manos</a>
+          <a href="#">Nails</a>
+          <a href="#">Cara</a>
+          <a href="#">Profesionales</a>
+        </div>
+        <a href="#" class="nav-logo"><div class="logo-pill"><span class="logo-text">BAEHR</span><span class="logo-reg">®</span></div></a>
+        <div class="nav-right">
+          <button class="nav-search-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Buscar…
+          </button>
+          <button class="nav-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+          <button class="nav-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          <button class="nav-icon-btn" style="position:relative;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">3</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container-wide">
+        <div class="page-breadcrumb">
+          <a href="#">Inicio</a><span class="breadcrumb-sep">›</span>
+          <a href="#">Tienda</a><span class="breadcrumb-sep">›</span>
+          <span style="color:var(--text-body);">Cosméticos para Pies</span>
+        </div>
+        <h1 class="page-hero-title">Cosméticos<br>para <em>Pies</em></h1>
+        <p class="page-hero-desc">Soluciones profesionales para cada tipo de piel del pie — desde tratamientos para pie diabético hasta líneas refrescantes y revitalizantes.</p>
+        <div class="page-hero-meta">
+          <span class="page-count-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            48 productos
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefit pills (shop by concern) -->
+    <div class="container-wide" style="padding-top:0;">
+      <div class="benefit-pills">
+        <span class="pill active">Todos</span>
+        <span class="pill">Pie Diabético</span>
+        <span class="pill">Piel Seca y Agrietada</span>
+        <span class="pill">Piel Normal y Sensible</span>
+        <span class="pill">Pies Cansados</span>
+        <span class="pill">Sudoración Excesiva</span>
+        <span class="pill">Antifúngico</span>
+        <span class="pill">Masaje</span>
+        <span class="pill">Línea Cítricos</span>
+        <span class="pill">Fresh Feet</span>
+      </div>
+    </div>
+
+    <!-- Listing layout -->
+    <div class="listing-layout">
+      <!-- Sidebar -->
+      <aside class="listing-sidebar">
+        <div class="filter-group">
+          <div class="filter-group-title">Subcategoría <span>∨</span></div>
+          <label class="filter-option"><input type="radio" name="subcat" checked> Todos (48) </label>
+          <label class="filter-option"><input type="radio" name="subcat"> Pie Diabético <span class="filter-count">(8)</span></label>
+          <label class="filter-option"><input type="radio" name="subcat"> Piel Seca <span class="filter-count">(12)</span></label>
+          <label class="filter-option"><input type="radio" name="subcat"> Pies Cansados <span class="filter-count">(9)</span></label>
+          <label class="filter-option"><input type="radio" name="subcat"> Sudoración <span class="filter-count">(5)</span></label>
+          <label class="filter-option"><input type="radio" name="subcat"> Cremas de Masaje <span class="filter-count">(7)</span></label>
+          <label class="filter-option"><input type="radio" name="subcat"> Línea Frutas <span class="filter-count">(4)</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Precio <span>∨</span></div>
+          <div class="price-slider-wrap">
+            <div class="price-display"><span>0 €</span><span>50 €</span></div>
+            <input type="range" class="price-range-input" min="0" max="50" value="50">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Tipo de Producto <span>∨</span></div>
+          <label class="filter-option"><input type="checkbox" checked> Cremas y Lociones</label>
+          <label class="filter-option"><input type="checkbox"> Aceites y Sérums</label>
+          <label class="filter-option"><input type="checkbox"> Sprays</label>
+          <label class="filter-option"><input type="checkbox"> Sets y Tratamientos</label>
+          <label class="filter-option"><input type="checkbox"> Velas de Masaje</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Condición de Piel <span>∨</span></div>
+          <label class="filter-option"><input type="checkbox" checked> Seca / Agrietada</label>
+          <label class="filter-option"><input type="checkbox"> Diabética</label>
+          <label class="filter-option"><input type="checkbox"> Sensible</label>
+          <label class="filter-option"><input type="checkbox"> Micosis / Hongos</label>
+          <label class="filter-option"><input type="checkbox"> Hiperhidrosis</label>
+        </div>
+
+        <button class="clear-filters">Limpiar filtros</button>
+      </aside>
+
+      <!-- Products -->
+      <div class="listing-content">
+        <div class="listing-toolbar">
+          <div class="listing-result-count"><strong>48 productos</strong> en Cosméticos para Pies</div>
+          <div class="listing-controls">
+            <select class="sort-select">
+              <option>Más vendidos</option>
+              <option>Precio: menor a mayor</option>
+              <option>Precio: mayor a menor</option>
+              <option>Novedades</option>
+              <option>Mejor valorados</option>
+            </select>
+            <div class="view-btns">
+              <button class="view-btn active">⊞</button>
+              <button class="view-btn">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-row-3">
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-badges"><span class="prod-badge badge-sale">−17%</span></div>
+              <div class="prod-img-inner b-red">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Pie Diabético</div>
+              <div class="prod-name">Crema Protectora Pie Diabético</div>
+              <div class="prod-desc">Con urea y alantoína especialmente formulada para piel diabética.</div>
+              <div class="prod-footer">
+                <div class="prod-price">17,50 € <span class="prod-price-old">21,00 €</span></div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (98)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-img-inner b-cream">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Piel Seca</div>
+              <div class="prod-name">Crema Urea 25% Intensiva</div>
+              <div class="prod-desc">Crema queratolítica de grado profesional para piel muy seca.</div>
+              <div class="prod-footer">
+                <div class="prod-price">18,90 €</div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (142)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-badges"><span class="prod-badge badge-new">Nuevo</span></div>
+              <div class="prod-img-inner b-slate">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Fresh Feet</div>
+              <div class="prod-name">Gel Refrescante Fresh Feet</div>
+              <div class="prod-desc">Gel de menta y mentol para piernas cansadas e hinchadas.</div>
+              <div class="prod-footer">
+                <div class="prod-price">14,90 €</div>
+                <div class="prod-rating"><span class="stars">★★★★☆</span> (56)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-img-inner b-rose">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Antifúngico</div>
+              <div class="prod-name">Crema Antifúngica Defensiva</div>
+              <div class="prod-desc">Testada clínicamente contra micosis y pie de atleta.</div>
+              <div class="prod-footer">
+                <div class="prod-price">16,50 €</div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (74)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-badges"><span class="prod-badge badge-sale">−16%</span></div>
+              <div class="prod-img-inner" style="background:linear-gradient(160deg,#D4A86A,#8B6B3A);">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Línea Cítricos</div>
+              <div class="prod-name">Loción Orange-Lemongrass</div>
+              <div class="prod-desc">Cítricos energizantes para revitalizar y refrescar los pies.</div>
+              <div class="prod-footer">
+                <div class="prod-price">13,90 € <span class="prod-price-old">16,50 €</span></div>
+                <div class="prod-rating"><span class="stars">★★★★☆</span> (38)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-img-wrap" style="height:220px;">
+              <div class="prod-img-inner b-green">BAEHR</div>
+              <button class="prod-wish">♥</button>
+              <div class="prod-atc"><button class="atc-btn">Añadir a la cesta</button></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Masaje</div>
+              <div class="prod-name">Vela de Masaje Profesional</div>
+              <div class="prod-desc">Cera de masaje cálida con aceites esenciales para relajación profunda.</div>
+              <div class="prod-footer">
+                <div class="prod-price">22,00 €</div>
+                <div class="prod-rating"><span class="stars">★★★★★</span> (31)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:var(--sp-48);padding-top:var(--sp-32);border-top:1px solid var(--border);">
+          <button style="width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:var(--r-sm);cursor:pointer;font-size:14px;color:var(--text-muted);">←</button>
+          <button style="width:36px;height:36px;border:none;background:var(--baehr-red);color:white;border-radius:var(--r-sm);font-weight:700;font-size:13px;cursor:pointer;">1</button>
+          <button style="width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:var(--r-sm);cursor:pointer;font-size:13px;color:var(--text-body);">2</button>
+          <button style="width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:var(--r-sm);cursor:pointer;font-size:13px;color:var(--text-body);">3</button>
+          <span style="padding:0 4px;color:var(--mid);">…</span>
+          <button style="width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:var(--r-sm);cursor:pointer;font-size:13px;color:var(--text-body);">8</button>
+          <button style="width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:var(--r-sm);cursor:pointer;font-size:14px;color:var(--text-muted);">→</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- ================================================================
+     TEMPLATE 03: BASKET / CART
+================================================================ -->
+<div class="concept-wrapper">
+  <div class="concept-tag"><span class="tnum">03</span> Cesta / Carrito de Compra</div>
+  <div class="concept-frame">
+
+    <!-- Ann bar -->
+    <div class="ann-bar"><span>🎁 Añade 7,80 € más y consigue envío <strong>GRATUITO</strong></span><a href="#">SEGUIR COMPRANDO</a></div>
+
+    <!-- Nav -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-left"><a href="#" style="display:flex;align-items:center;gap:6px;color:var(--text-muted);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Seguir comprando</a></div>
+        <a href="#" class="nav-logo"><div class="logo-pill"><span class="logo-text">BAEHR</span><span class="logo-reg">®</span></div></a>
+        <!-- Checkout progress in nav right -->
+        <div class="nav-right" style="flex:1;justify-content:flex-end;">
+          <div class="checkout-progress" style="padding:0;">
+            <div class="cp-step active"><div class="cp-dot">1</div>Cesta</div>
+            <div class="cp-line"></div>
+            <div class="cp-step"><div class="cp-dot">2</div>Envío</div>
+            <div class="cp-line"></div>
+            <div class="cp-step"><div class="cp-dot">3</div>Pago</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cart layout -->
+    <div class="cart-layout">
+      <!-- Main col -->
+      <div class="cart-main-col">
+        <div class="cart-title-row">
+          <h2 class="cart-page-title">Tu cesta</h2>
+          <span class="cart-item-tag">3 artículos</span>
+        </div>
+
+        <!-- Shipping progress bar -->
+        <div class="shipping-bar-wrap">
+          <div class="shipping-bar-top">
+            <span class="shipping-bar-text">Te faltan <strong>7,80 €</strong> para el envío gratuito</span>
+            <span class="shipping-bar-amount">+50 € = envío gratis</span>
+          </div>
+          <div class="shipping-bar-progress"><div class="shipping-bar-fill" style="width:84%;"></div></div>
+        </div>
+
+        <!-- Item 1 -->
+        <div class="cart-row">
+          <div class="cart-img-box">
+            <div class="cart-img b-red">BAEHR</div>
+          </div>
+          <div>
+            <div class="cart-item-cat">Cuidado de Pies</div>
+            <div class="cart-item-name">Crema Urea 25% Intensiva para Pies</div>
+            <div class="cart-item-sku">100ml · Ref. BFP-U25-100</div>
+            <div class="cart-item-controls">
+              <div class="qty-ctrl">
+                <button class="qty-btn">−</button>
+                <div class="qty-val">2</div>
+                <button class="qty-btn">+</button>
+              </div>
+              <button class="cart-item-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                Eliminar
+              </button>
+              <button class="cart-item-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Guardar
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price-col">
+            <div class="cart-item-price">37,80 €</div>
+            <div class="cart-item-unit">18,90 € / ud.</div>
+            <div class="cart-item-savings">Ahorras 4,00 €</div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="cart-row">
+          <div class="cart-img-box">
+            <div class="cart-img b-cream">BAEHR</div>
+          </div>
+          <div>
+            <div class="cart-item-cat">Cuidado Facial</div>
+            <div class="cart-item-name">Sérum Hyaluron+ Anti-Age</div>
+            <div class="cart-item-sku">30ml · Ref. BFC-HYA-30</div>
+            <div class="cart-item-controls">
+              <div class="qty-ctrl">
+                <button class="qty-btn">−</button>
+                <div class="qty-val">1</div>
+                <button class="qty-btn">+</button>
+              </div>
+              <button class="cart-item-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>Eliminar</button>
+              <button class="cart-item-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Guardar</button>
+            </div>
+          </div>
+          <div class="cart-item-price-col">
+            <div class="cart-item-price">24,50 €</div>
+            <div class="cart-item-unit">24,50 € / ud.</div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="cart-row">
+          <div class="cart-img-box">
+            <div class="cart-img b-rose">BAEHR</div>
+          </div>
+          <div>
+            <div class="cart-item-cat">Nails</div>
+            <div class="cart-item-name">Aceite Nutritivo Uñas & Cutículas</div>
+            <div class="cart-item-sku">15ml · Ref. BNL-OIL-15</div>
+            <div class="cart-item-controls">
+              <div class="qty-ctrl">
+                <button class="qty-btn">−</button>
+                <div class="qty-val">1</div>
+                <button class="qty-btn">+</button>
+              </div>
+              <button class="cart-item-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>Eliminar</button>
+              <button class="cart-item-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Guardar</button>
+            </div>
+          </div>
+          <div class="cart-item-price-col">
+            <div class="cart-item-price">9,90 €</div>
+            <div class="cart-item-unit">9,90 € / ud.</div>
+            <div class="cart-item-savings">Ahorras 2,60 €</div>
+          </div>
+        </div>
+
+        <!-- You may also like -->
+        <div class="upsell-strip">
+          <div class="upsell-title">También te puede gustar</div>
+          <div class="upsell-row">
+            <div class="upsell-card">
+              <div class="upsell-img b-green">BAEHR</div>
+              <div class="upsell-info">
+                <div class="upsell-name">Gel Fresh Feet Refrescante</div>
+                <div class="upsell-price">8,90 €</div>
+              </div>
+              <button class="upsell-add">+ Añadir</button>
+            </div>
+            <div class="upsell-card">
+              <div class="upsell-img b-slate">BAEHR</div>
+              <div class="upsell-info">
+                <div class="upsell-name">Mascarilla Aloe Vera Cara</div>
+                <div class="upsell-price">11,90 €</div>
+              </div>
+              <button class="upsell-add">+ Añadir</button>
+            </div>
+            <div class="upsell-card">
+              <div class="upsell-img" style="background:linear-gradient(160deg,#C9A44C,#8B7030);">BAEHR</div>
+              <div class="upsell-info">
+                <div class="upsell-name">Crema Manos Spa Oasis</div>
+                <div class="upsell-price">12,90 €</div>
+              </div>
+              <button class="upsell-add">+ Añadir</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Summary panel -->
+      <div class="cart-summary-col">
+        <div class="summary-title">Resumen del pedido</div>
+
+        <div class="summary-row">
+          <span class="summary-label">Subtotal (4 artículos)</span>
+          <span class="summary-val">72,20 €</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Descuento aplicado</span>
+          <span class="summary-val green">−6,60 €</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Envío</span>
+          <span class="summary-val" style="color:var(--text-muted);font-weight:500;font-size:12px;">Calculado al finalizar</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">IVA (21%)</span>
+          <span class="summary-val">11,28 €</span>
+        </div>
+
+        <div class="summary-total-row">
+          <span class="summary-total-label">Total estimado</span>
+          <span class="summary-total-price">65,60 €</span>
+        </div>
+        <div class="summary-vat">IVA incluido donde corresponde</div>
+
+        <div class="promo-form">
+          <input type="text" class="promo-inp" placeholder="Código promocional">
+          <button class="promo-btn">Aplicar</button>
+        </div>
+
+        <button class="checkout-cta">
+          Finalizar compra
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <a href="#" class="continue-shopping">Seguir comprando</a>
+
+        <div class="secure-info">
+          <span class="secure-item">🔒 Pago seguro</span>
+          <span class="secure-item">💳 Visa / MC / PayPal</span>
+          <span class="secure-item">🛡 Datos protegidos</span>
+        </div>
+
+        <div class="guarantee-box">
+          <span class="guarantee-icon">↩️</span>
+          <div class="guarantee-text">
+            <strong>Devoluciones gratuitas en 30 días.</strong> Si no estás satisfecho, te devolvemos el importe íntegro, sin preguntas.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- ================================================================
+     TEMPLATE 04: ORDER CONFIRMATION
+================================================================ -->
+<div class="concept-wrapper">
+  <div class="concept-tag"><span class="tnum">04</span> Confirmación del Pedido · Checkout Completado</div>
+  <div class="concept-frame">
+
+    <!-- Ann bar -->
+    <div class="ann-bar"><span>¡Tu pedido está en camino! Gracias por confiar en BAEHR España. 🎉</span></div>
+
+    <!-- Nav -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-left"></div>
+        <a href="#" class="nav-logo"><div class="logo-pill"><span class="logo-text">BAEHR</span><span class="logo-reg">®</span></div></a>
+        <div class="nav-right">
+          <!-- completed steps -->
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
+            <span style="color:var(--mid);text-decoration:line-through;">Cesta</span>
+            <span style="color:var(--border);">›</span>
+            <span style="color:var(--mid);text-decoration:line-through;">Envío</span>
+            <span style="color:var(--border);">›</span>
+            <span style="color:var(--baehr-red);font-weight:700;">✓ Confirmado</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Confirmation content -->
+    <div class="confirm-wrapper">
+      <div class="confirm-center">
+
+        <!-- Top heading -->
+        <div class="confirm-top">
+          <div class="confirm-check-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h1 class="confirm-heading">¡Pedido<br><em>confirmado</em>!</h1>
+          <p class="confirm-sub">Hemos recibido tu pedido y nuestro equipo ya está preparando tus productos con el máximo cuidado. Te mantendremos informado en cada paso.</p>
+          <div class="confirm-order-ref">
+            Número de pedido: <strong>#BH-2026-00847</strong>
+          </div>
+          <div class="confirm-email-note">📧 Confirmación enviada a <strong>maria@ejemplo.com</strong></div>
+        </div>
+
+        <!-- Order tracker -->
+        <div class="order-tracker">
+          <div class="tracker-header">
+            <div class="tracker-title">Estado del pedido</div>
+            <div class="tracker-eta">Entrega estimada: <strong>21–24 Feb 2026</strong></div>
+          </div>
+          <div class="tracker-steps" style="position:relative;">
+            <div class="tracker-line-bg"></div>
+            <div class="tracker-line-progress"></div>
+            <div class="tracker-step">
+              <div class="step-node done">✓</div>
+              <div class="step-label done">Pedido recibido</div>
+            </div>
+            <div class="tracker-step">
+              <div class="step-node current">⚙</div>
+              <div class="step-label current">En preparación</div>
+            </div>
+            <div class="tracker-step">
+              <div class="step-node">📦</div>
+              <div class="step-label">Enviado</div>
+            </div>
+            <div class="tracker-step">
+              <div class="step-node">🚚</div>
+              <div class="step-label">En reparto</div>
+            </div>
+            <div class="tracker-step">
+              <div class="step-node">🏠</div>
+              <div class="step-label">Entregado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail cards -->
+        <div class="confirm-cards">
+          <div class="confirm-card">
+            <div class="confirm-card-title">
+              <div class="cc-icon">📍</div>
+              Dirección de envío
+            </div>
+            <div class="confirm-detail-row"><span class="cd-label">Nombre</span><span class="cd-val">María García López</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Dirección</span><span class="cd-val">C/ Gran Vía 48, 2º</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Ciudad</span><span class="cd-val">28013 Madrid</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">País</span><span class="cd-val">España</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Método</span><span class="cd-val">Estándar (3–5 días)</span></div>
+          </div>
+          <div class="confirm-card">
+            <div class="confirm-card-title">
+              <div class="cc-icon">💳</div>
+              Detalles de pago
+            </div>
+            <div class="confirm-detail-row"><span class="cd-label">Método</span><span class="cd-val">Visa •••• 4821</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Subtotal</span><span class="cd-val">72,20 €</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Descuento</span><span class="cd-val" style="color:#2E7D32;">−6,60 €</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">Envío</span><span class="cd-val" style="color:#2E7D32;">Gratis</span></div>
+            <div class="confirm-detail-row"><span class="cd-label">IVA (21%)</span><span class="cd-val">11,28 €</span></div>
+          </div>
+        </div>
+
+        <!-- Ordered items -->
+        <div class="ordered-items-block">
+          <div class="oib-title">Artículos en tu pedido</div>
+
+          <div class="ordered-item">
+            <div class="oi-img-box"><div class="oi-img b-red">BAEHR</div></div>
+            <div class="oi-info">
+              <div class="oi-cat">Cuidado de Pies</div>
+              <div class="oi-name">Crema Urea 25% Intensiva para Pies</div>
+              <div class="oi-meta">100ml · Cant: 2 · Ref. BFP-U25-100</div>
+            </div>
+            <div class="oi-price">37,80 €</div>
+          </div>
+
+          <div class="ordered-item">
+            <div class="oi-img-box"><div class="oi-img b-cream">BAEHR</div></div>
+            <div class="oi-info">
+              <div class="oi-cat">Cuidado Facial</div>
+              <div class="oi-name">Sérum Hyaluron+ Anti-Age</div>
+              <div class="oi-meta">30ml · Cant: 1 · Ref. BFC-HYA-30</div>
+            </div>
+            <div class="oi-price">24,50 €</div>
+          </div>
+
+          <div class="ordered-item">
+            <div class="oi-img-box"><div class="oi-img b-rose">BAEHR</div></div>
+            <div class="oi-info">
+              <div class="oi-cat">Nails</div>
+              <div class="oi-name">Aceite Nutritivo Uñas & Cutículas</div>
+              <div class="oi-meta">15ml · Cant: 1 · Ref. BNL-OIL-15</div>
+            </div>
+            <div class="oi-price">9,90 €</div>
+          </div>
+
+        </div>
+
+        <!-- Total block -->
+        <div class="confirm-total-block">
+          <div class="ctb-left">
+            <div class="ctb-label">Total cobrado</div>
+            <div class="ctb-saved">Has ahorrado 6,60 € en este pedido 🎉</div>
+          </div>
+          <div class="ctb-amount">65,60 €</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="confirm-actions">
+          <a href="#" class="btn btn-primary btn-lg">Seguir comprando</a>
+          <a href="#" class="btn btn-ghost-dark btn-lg">Ver mis pedidos</a>
+          <a href="#" class="btn btn-ghost-dark btn-lg">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar factura
+          </a>
+        </div>
+
+        <!-- Newsletter prompt -->
+        <div class="confirm-newsletter">
+          <div class="cn-text">
+            <div class="cn-title">Mantente al día</div>
+            <div class="cn-sub">Ofertas exclusivas, novedades y consejos de expertos — directamente en tu bandeja de entrada.</div>
+          </div>
+          <div class="cn-form">
+            <input type="email" class="cn-input" placeholder="tu@email.com">
+            <button class="cn-btn">Suscribirse</button>
+          </div>
+        </div>
+
+      </div><!-- /confirm-center -->
+    </div><!-- /confirm-wrapper -->
+
+  </div><!-- /concept-frame -->
+</div><!-- /concept-wrapper -->
+
+<div style="height:48px;"></div>
+
+</body>
+</html>
